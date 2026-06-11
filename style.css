@@ -1,0 +1,171 @@
+:root {
+    --primary-blue: #0099ff; /* Orange to match the new illustration */
+    --text-dark: #333333;
+    --text-gray: #666666;
+    --border-gray: #e0e0e0;
+    --white: #ffffff;
+    --font-family: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: #f9f9f9;
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    background: var(--white);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.signup-wrapper {
+    display: flex;
+    flex-direction: row;
+    min-height: 600px;
+}
+
+/* Form Section */
+.form-section {
+    flex: 1;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.subtitle {
+    color: var(--text-gray);
+    font-size: 1rem;
+    margin-bottom: 40px;
+    line-height: 1.5;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-gray);
+}
+
+.input-group input, 
+.input-group select {
+    border: none;
+    border-bottom: 1.5px solid var(--border-gray);
+    padding: 10px 0;
+    font-size: 1rem;
+    outline: none;
+    background: transparent;
+    transition: border-color 0.3s ease;
+}
+
+/* Active state as requested in PDF */
+.input-group input:focus, 
+.input-group select:focus,
+.input-group.active select {
+    border-bottom-color: var(--primary-blue);
+}
+
+.input-group.active label {
+    color: var(--primary-blue);
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.checkbox-group label {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+}
+
+.checkbox-group a {
+    color: var(--primary-blue);
+    text-decoration: none;
+}
+
+.btn-signup {
+    margin-top: 20px;
+    padding: 14px 40px;
+    background-color: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    border-radius: 50px; /* Pill style */
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    align-self: flex-start;
+    box-shadow: 0 4px 12px rgba(255, 123, 0, 0.3); /* Subtle shadow */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-signup:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 123, 0, 0.4);
+}
+
+/* Image Section */
+.image-section {
+    flex: 1;
+    background-color: #f0f4f8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.image-section img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .signup-wrapper {
+        flex-direction: column;
+    }
+
+    .image-section {
+        order: -1; /* Image on top for mobile */
+        min-height: 250px;
+    }
+
+    .form-section {
+        padding: 40px 20px;
+    }
+}
